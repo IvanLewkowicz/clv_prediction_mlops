@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Data & Models
+data/online_retail.xlsx
+data/*.parquet
+models/
+mlflow_data/
+mlflow.db
+mlruns/
+
+# Reports
+monitoring/reports/*.html
+
+# Misc
+.env
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+*.log

@@ -1,0 +1,30 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.12.1
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow_data:/mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    environment:
+      - MLFLOW_TRACKING_URI=sqlite:////mlflow/mlflow.db
+
+  api:
+    build:
+      context: .
+      dockerfile: serve/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./mlflow_data:/app/mlflow_data
+      - ./data:/app/data
+    environment:
+      - MLFLOW_TRACKING_URI=sqlite:////app/mlflow_data/mlflow.db
+      - MODEL_STAGE=latest
+    depends_on:
+      - mlflow
